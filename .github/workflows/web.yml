@@ -1,0 +1,63 @@
+name: Web
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'web/**'
+      - '.github/workflows/web.yml'
+      - 'Makefile'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'web/**'
+      - '.github/workflows/web.yml'
+      - 'Makefile'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: pnpm/action-setup@v6
+      with:
+        package_json_file: web/package.json
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: pnpm
+        cache-dependency-path: web/pnpm-lock.yaml
+
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
+
+    - name: Lint
+      run: pnpm lint
+
+    - name: Type check
+      run: pnpm typecheck
+
+    - name: Unit tests
+      run: pnpm test
+
+    - name: Build static export
+      run: pnpm build
+
+    - name: Verify export output
+      run: |
+        test -f out/index.html
+        test -f out/model-comparison/index.html
+        test -f out/expert-company/index.html
+        test -f out/about/index.html
+        test -f out/methodology/index.html
+        test -f out/support/index.html

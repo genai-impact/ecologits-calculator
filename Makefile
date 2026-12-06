@@ -1,43 +1,30 @@
-.PHONY: help install run test lint format check-ci check clean
+.PHONY: help install run test lint typecheck build check
 
-# Default target when running 'make' with no arguments
 help:
-	@echo "Available commands:"
-	@echo "  make install  - Install dependencies and setup pre-commit hooks"
-	@echo "  make run      - Run the Streamlit application"
-	@echo "  make test     - Run tests with pytest"
-	@echo "  make lint     - Check code style with ruff and mypy"
-	@echo "  make format   - Format code using ruff (mutating)"
-	@echo "  make check-ci - Run read-only CI checks (ruff, format --check, mypy, tests)"
-	@echo "  make check    - Alias for check-ci"
-	@echo "  make clean    - Remove cache directories and temporary files"
+	@echo "make install   Install web dependencies"
+	@echo "make run       Start the Next.js development server"
+	@echo "make test      Run Vitest"
+	@echo "make lint      Run ESLint"
+	@echo "make typecheck Run TypeScript checks"
+	@echo "make build     Build the static export"
+	@echo "make check     Run lint, typecheck, tests, and build"
 
 install:
-	uv sync --group dev
-	./setup-hooks.sh
+	pnpm --dir web install --frozen-lockfile
 
 run:
-	uv run streamlit run app.py
+	pnpm --dir web dev
 
 test:
-	uv run pytest tests/ -v
+	pnpm --dir web test
 
 lint:
-	uv run ruff check
-	uv run mypy src
+	pnpm --dir web lint
 
-format:
-	uv run ruff check --fix
-	uv run ruff format
+typecheck:
+	pnpm --dir web typecheck
 
-check-ci:
-	uv run ruff check
-	uv run ruff format --check
-	uv run mypy src || true
-	uv run pytest tests/ -v
+build:
+	pnpm --dir web build
 
-check: check-ci
-
-clean:
-	find . -type d -name "__pycache__" -exec rm -rf {} +
-	rm -rf .pytest_cache .ruff_cache .mypy_cache .coverage
+check: lint typecheck test build

@@ -1,73 +1,36 @@
 # Contributing
 
-Help us improve EcoLogits Calculator by contributing! :tada:
+Issues, feature requests, and pull requests are welcome. For larger changes,
+please open a discussion before implementation.
 
-## Issues
+## Development setup
 
-Questions, feature requests and bug reports are all welcome as [discussions or issues](https://github.com/mlco2/ecologits-calculator/issues/new).
+Requirements: Node.js 24+ and pnpm.
 
-When submitting a feature request or bug report, please provide as much detail as possible. For bug reports, please include relevant information about your environment, including the version of EcoLogits Calculator and other Python dependencies used in your project.
-
-## Pull Requests
-
-Getting started and creating a Pull Request is a straightforward process. Since EcoLogits Calculator is regularly updated, you can expect to see your contributions incorporated into the project within a matter of days or weeks.
-For non-trivial changes, please create an issue to discuss your proposal before submitting pull request. This ensures we can review and refine your idea before implementation.
-
-### Prerequisites
-
-You'll need to meet the following requirements:
-
-- **Python version above 3.13**
-- **git**
-- **[uv](https://docs.astral.sh/uv/getting-started/installation/)**
-
-### Installation and setup
-
-Fork the repository on GitHub and clone your fork locally.
-
-```shell
-# Clone your fork and cd into the repo directory
-git clone git@github.com:<your username>/ecologits-calculator.git
-cd ecologits-calculator
-
-# Install ecologits calculator development dependencies with uv
-uv sync
+```bash
+cd web
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-### Check out a new branch and make your changes
+The app runs at [http://localhost:3000](http://localhost:3000). Set
+`NEXT_PUBLIC_ECOLOGITS_API_URL` to point at a non-production API when needed.
 
-Create a new branch for your changes.
+## Before opening a pull request
 
-```shell
-# Checkout a new branch and make your changes
-git checkout -b my-new-feature-branch
+Run all checks from `web/`:
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
 ```
 
-### Run tests
+Keep impact calculations delegated to the EcoLogits API. Changes to formatting,
+units, or aggregation should include tests to prevent silent numeric drift.
 
-Test the calculator locally to make sure everything is working as expected.
+## Pull requests
 
-### Code formatting and pre-commit
-
-Before pushing your work, run the linter / formatter.
-
-```shell
-# Run all checks before commit with Ruff
-uv run ruff check src/ tests/ app.py
-# Auto-format code with Ruff
-uv run ruff format src/ tests/ app.py
-# Or run all checks at once with make
-make check
-```
-
-### Commit and push your changes
-
-Commit your changes, push your branch to GitHub, and create a pull request.
-
-Please follow the pull request template and fill in as much information as possible. Link to any relevant issues and include a description of your changes.
-
-When your pull request is ready for review, add a comment with the message "please review" and we'll take a look as soon as we can.
-
-## Acknowledgment
-
-We'd like to acknowledge that this contribution guide is heavily inspired by the excellent [guide from Pydantic](https://docs.pydantic.dev/latest/contributing/). Thanks for the inspiration! :heart:
+Describe the user-visible change, note any API or deployment requirements, and
+link related issues. Never include API credentials or local environment files.
