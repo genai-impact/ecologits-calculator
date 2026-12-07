@@ -1,8 +1,8 @@
 /**
  * Model comparison maths, ported from `src/ui/pages/model_comparison.py`.
  *
- * Pure functions only: unit harmonisation, duel sentence, normalized radar
- * values and mapping rows. The React layer renders the result.
+ * Pure functions only: unit harmonisation, duel sentence and mapping rows.
+ * The React layer renders the result.
  */
 
 import {
@@ -171,35 +171,6 @@ export function duelSummary(
     badge: `${times}×`,
     html: `${phrase(labelA)} uses ${times}× less ${noun} than ${phrase(labelB)}`,
   };
-}
-
-export type RadarDatum = {
-  category: DuelImpact;
-  a: number;
-  b: number;
-  aLabel: string;
-  bLabel: string;
-};
-
-/** Normalize each axis to the peak of the two models. */
-export function radarData(
-  a: FormattedImpacts,
-  b: FormattedImpacts,
-): RadarDatum[] {
-  return (Object.keys(DUEL_IMPACTS) as DuelImpact[]).map((category) => {
-    const [aValues, bValues] = harmonize(
-      impactValues(a, category),
-      impactValues(b, category),
-    );
-    const peak = Math.max(aValues.mean, bValues.mean);
-    return {
-      category,
-      a: peak > 0 ? aValues.mean / peak : 0,
-      b: peak > 0 ? bValues.mean / peak : 0,
-      aLabel: `${formatNumber(aValues.mean)} ${aValues.unit}`,
-      bLabel: `${formatNumber(bValues.mean)} ${bValues.unit}`,
-    };
-  });
 }
 
 export type RangeRow = ImpactValues & { label: string };

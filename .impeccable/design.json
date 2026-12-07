@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T09:52:22+00:00",
+  "title": "Design System: EcoLogits Calculator",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Selection Green",
+        "canonical": "#17804a",
+        "tonalRamp": [
+          "#173626",
+          "#216341",
+          "#27965d",
+          "#27cd78",
+          "#5bd797",
+          "#93dcb7",
+          "#c5e7d6",
+          "#eef6f2"
+        ],
+        "darkTheme": "#4cc37f"
+      },
+      "brand-deep": {
+        "role": "primary",
+        "displayName": "Deep Selection Green",
+        "canonical": "#126a3d",
+        "tonalRamp": [
+          "#173626",
+          "#216442",
+          "#26975d",
+          "#26cf78",
+          "#59d998",
+          "#92ddb7",
+          "#c5e7d6",
+          "#eef6f2"
+        ],
+        "darkTheme": "#6fd398"
+      },
+      "shell": {
+        "role": "secondary",
+        "displayName": "Forest Shell",
+        "canonical": "#123d29",
+        "tonalRamp": [
+          "#1a3227",
+          "#295c44",
+          "#338a61",
+          "#39bb7f",
+          "#68ca9c",
+          "#9bd4ba",
+          "#c9e3d7",
+          "#eff5f2"
+        ],
+        "darkTheme": "#0b2618"
+      },
+      "shell-deep": {
+        "role": "secondary",
+        "displayName": "Deep Forest",
+        "canonical": "#0d2f1f",
+        "tonalRamp": [
+          "#1a3327",
+          "#285d44",
+          "#318b61",
+          "#37be7e",
+          "#66cc9c",
+          "#9ad5b9",
+          "#c9e4d7",
+          "#eff6f2"
+        ],
+        "darkTheme": "#081d12"
+      },
+      "shell-ink": {
+        "role": "secondary",
+        "displayName": "Sage Shell Ink",
+        "canonical": "#c9dccf",
+        "tonalRamp": [
+          "#222b25",
+          "#384c3f",
+          "#4d6f58",
+          "#619471",
+          "#86ac92",
+          "#acc3b3",
+          "#d1dbd4",
+          "#f1f4f2"
+        ],
+        "darkTheme": "#a9c4b2"
+      },
+      "shell-glow": {
+        "role": "secondary",
+        "displayName": "Shell Glow",
+        "canonical": "#8fd3a8",
+        "tonalRamp": [
+          "#1d3024",
+          "#2e573d",
+          "#3c8155",
+          "#46ae6d",
+          "#72c08f",
+          "#a1cfb2",
+          "#cce1d3",
+          "#f0f5f2"
+        ]
+      },
+      "c-elec": {
+        "role": "tertiary",
+        "displayName": "Ochre",
+        "canonical": "#b7791f",
+        "tonalRamp": [
+          "#362916",
+          "#644821",
+          "#976926",
+          "#cf8a26",
+          "#d9a559",
+          "#ddbe92",
+          "#e7d9c5",
+          "#f6f3ee"
+        ],
+        "darkTheme": "#e0a640"
+      },
+      "c-carbon": {
+        "role": "tertiary",
+        "displayName": "Slate",
+        "canonical": "#4a6070",
+        "tonalRamp": [
+          "#22272b",
+          "#39444c",
+          "#4e616f",
+          "#627e93",
+          "#879cab",
+          "#adb9c2",
+          "#d1d7db",
+          "#f1f2f3"
+        ],
+        "darkTheme": "#9db0bd"
+      },
+      "c-water": {
+        "role": "tertiary",
+        "displayName": "Teal",
+        "canonical": "#2b7a9b",
+        "tonalRamp": [
+          "#1a2b33",
+          "#284d5d",
+          "#31718b",
+          "#3796be",
+          "#66aecc",
+          "#9ac4d5",
+          "#c9dce4",
+          "#eff4f6"
+        ],
+        "darkTheme": "#5fb2d4"
+      },
+      "c-min": {
+        "role": "tertiary",
+        "displayName": "Rust",
+        "canonical": "#9a5a35",
+        "tonalRamp": [
+          "#31231b",
+          "#593c2b",
+          "#855437",
+          "#b56b40",
+          "#c58d6d",
+          "#d1b19e",
+          "#e2d3ca",
+          "#f5f1ef"
+        ],
+        "darkTheme": "#d08a5e"
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Cool Pale Ground",
+        "canonical": "#f4f6f3",
+        "tonalRamp": [
+          "#252923",
+          "#40493c",
+          "#5b6a53",
+          "#758b69",
+          "#95a68c",
+          "#b5bfb0",
+          "#d5dad3",
+          "#f2f3f1"
+        ],
+        "darkTheme": "#0e1712"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ],
+        "darkTheme": "#15211a"
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Sage",
+        "canonical": "#eef2ee",
+        "tonalRamp": [
+          "#232923",
+          "#3c493c",
+          "#546954",
+          "#6a8a6a",
+          "#8da58d",
+          "#b1bfb1",
+          "#d3d9d3",
+          "#f1f3f1"
+        ],
+        "darkTheme": "#1c2b22"
+      },
+      "accent-soft": {
+        "role": "neutral",
+        "displayName": "Mint Wash",
+        "canonical": "#e3efe6",
+        "tonalRamp": [
+          "#202c23",
+          "#354f3c",
+          "#497453",
+          "#5a9b6a",
+          "#81b18d",
+          "#a9c6b0",
+          "#d0ddd3",
+          "#f1f4f1"
+        ],
+        "darkTheme": "#183324"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "canonical": "#14251b",
+        "tonalRamp": [
+          "#202d25",
+          "#345040",
+          "#47765a",
+          "#579e74",
+          "#7eb494",
+          "#a8c7b5",
+          "#cfddd5",
+          "#f1f4f2"
+        ],
+        "darkTheme": "#e4ede7"
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Sage Text",
+        "canonical": "#56665b",
+        "tonalRamp": [
+          "#242826",
+          "#3e4641",
+          "#58655c",
+          "#708577",
+          "#91a196",
+          "#b3bcb6",
+          "#d4d8d5",
+          "#f2f3f2"
+        ],
+        "darkTheme": "#9fb0a5"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d8e0da",
+        "tonalRamp": [
+          "#242925",
+          "#3d4840",
+          "#55675a",
+          "#6d8874",
+          "#8fa394",
+          "#b2beb5",
+          "#d3d9d5",
+          "#f2f3f2"
+        ],
+        "darkTheme": "#2a3b31"
+      },
+      "bar": {
+        "role": "neutral",
+        "displayName": "Unselected Bar",
+        "canonical": "#a3bdad",
+        "tonalRamp": [
+          "#232a25",
+          "#3b4a41",
+          "#516b5b",
+          "#678e76",
+          "#8aa896",
+          "#afc0b6",
+          "#d2dad5",
+          "#f1f3f2"
+        ],
+        "darkTheme": "#4a6656"
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#371815",
+          "#66231e",
+          "#9b2a21",
+          "#d62c1f",
+          "#de5e54",
+          "#e0958f",
+          "#e9c6c4",
+          "#f7eeee"
+        ],
+        "darkTheme": "#f97066"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Reading-page titles (Methodology, About, Support)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Tool-page titles beside their mode control."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Headline value of each impact row, tabular figures."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Reading-page section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel header and notice titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text; reading columns capped at 70ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Bar labels, table cells, equivalents, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, legends, table heads; muted, sentence case."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Chart captions, ranges, source footers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Select menu popover only."
+      },
+      {
+        "name": "switch-knob",
+        "value": "0 1px 2px rgb(0 0 0 / 0.25)",
+        "purpose": "Knob of the Expert mode switch."
+      },
+      {
+        "name": "nav-active",
+        "value": "inset 0 -3px 0 #7cc495",
+        "purpose": "Underline of the current top-bar nav item."
+      },
+      {
+        "name": "tab-active",
+        "value": "inset 0 -2px 0 var(--shell)",
+        "purpose": "Underline of the selected scale tab."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "color, background-color, border-color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover and selection colour changes on links, rows, segments and buttons. Disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "switch-slide",
+        "value": "left 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Expert switch knob."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "container-lg",
+        "value": "32rem (container query on impact list)"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px",
+      "onShell": "outline-color: #8fd3a8"
+    }
+  },
+  "components": [
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White figure card: header row, body, source footer.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><h2>Same request, other models</h2></div><div class=\"ds-panel-body\">Electricity for one request (Wh).</div><p class=\"ds-panel-foot\">Source: EcoLogits API. Estimates, not measurements. <a href=\"#\">Methodology</a></p></section>",
+      "css": ".ds-panel{background:var(--surface,#fff);border:1px solid var(--line,#d8e0da);border-radius:16px;color:var(--ink,#14251b);font-family:Archivo,system-ui,sans-serif;max-width:520px}.ds-panel-head{display:flex;align-items:center;min-height:56px;padding:10px 20px;border-bottom:1px solid var(--line,#d8e0da)}.ds-panel-head h2{margin:0;font-size:.9375rem;font-weight:700}.ds-panel-body{padding:12px 20px;font-size:.75rem;color:var(--text-muted,#56665b)}.ds-panel-foot{margin:0;padding:10px 20px;border-top:1px solid var(--line,#d8e0da);font-size:.75rem;line-height:1.625;color:var(--text-muted,#56665b)}.ds-panel-foot a{color:var(--ink,#14251b);font-weight:500;text-decoration:underline}"
+    },
+    {
+      "name": "Segmented control",
+      "kind": "chip",
+      "refersTo": "segmented",
+      "description": "Mutually exclusive choices; mode switch and Chart / Table / Sources.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-opt is-on\" aria-checked=\"true\" role=\"radio\">Chart</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Table</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Sources</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:2px;background:var(--surface,#fff);border:1px solid var(--line,#d8e0da);border-radius:12px;font-family:Archivo,system-ui,sans-serif}.ds-seg-opt{border:0;background:transparent;border-radius:10px;padding:6px 12px;font-size:.875rem;font-weight:600;color:var(--text-muted,#56665b);cursor:pointer;transition:background-color .15s,color .15s}.ds-seg-opt:hover{background:var(--soft,#eef2ee);color:var(--ink,#14251b)}.ds-seg-opt.is-on{background:var(--shell,#123d29);color:#fff}.ds-seg-opt:focus-visible{outline:2px solid var(--brand,#17804a);outline-offset:1px}"
+    },
+    {
+      "name": "Scale tabs",
+      "kind": "nav",
+      "refersTo": "scale-tab",
+      "description": "Underline tabs for scale choices inside a panel.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab is-on\">One request</button><button class=\"ds-tab\">A year</button><button class=\"ds-tab\">1% of humanity</button></div>",
+      "css": ".ds-tabs{display:inline-flex;gap:16px;font-family:Archivo,system-ui,sans-serif}.ds-tab{border:0;background:none;padding:6px 0;border-radius:8px;font-size:.875rem;font-weight:600;color:var(--text-muted,#56665b);cursor:pointer;transition:color .15s}.ds-tab:hover{color:var(--ink,#14251b)}.ds-tab.is-on{color:var(--ink,#14251b);box-shadow:inset 0 -2px 0 var(--shell,#123d29)}.ds-tab:focus-visible{outline:2px solid var(--brand,#17804a);outline-offset:1px}"
+    },
+    {
+      "name": "Field control",
+      "kind": "input",
+      "refersTo": "control",
+      "description": "Labelled select/input in the request bar.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-m\">Model</label><input id=\"ds-m\" class=\"ds-control\" value=\"Mistral Large\"></div>",
+      "css": ".ds-field{font-family:Archivo,system-ui,sans-serif;max-width:280px}.ds-label{display:block;margin-bottom:6px;font-size:.75rem;font-weight:600;color:var(--text-muted,#56665b)}.ds-control{width:100%;height:40px;padding:0 12px;border:1px solid var(--line,#d8e0da);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#14251b);font:inherit;font-size:.9375rem;caret-color:var(--brand,#17804a)}.ds-control:hover{border-color:var(--text-muted,#56665b)}.ds-control:focus-visible{outline:2px solid var(--brand,#17804a);outline-offset:2px}"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on light ground.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">EcoLogits docs <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border:1px solid rgb(20 37 27 / .25);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#14251b);font-family:Archivo,system-ui,sans-serif;font-size:.875rem;font-weight:600;text-decoration:none;transition:border-color .15s}.ds-btn-outline:hover{border-color:var(--ink,#14251b)}.ds-btn-outline:focus-visible{outline:2px solid var(--brand,#17804a);outline-offset:2px}"
+    },
+    {
+      "name": "Top bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Forest shell with wordmark, nav and news line.",
+      "html": "<header class=\"ds-top\"><div class=\"ds-top-row\"><b class=\"ds-wordmark\">EcoLogits Calculator</b><nav><a class=\"is-on\" href=\"#\">Calculator</a><a href=\"#\">Compare models</a><a href=\"#\">Methodology</a><a href=\"#\">About</a></nav></div><p class=\"ds-news\">EcoLogits now supports AI-generated videos. <a href=\"#\">Read the blog post</a></p></header>",
+      "css": ".ds-top{background:var(--shell,#123d29);color:#fff;font-family:Archivo,system-ui,sans-serif}.ds-top-row{display:flex;align-items:center;gap:32px;padding:0 24px}.ds-wordmark{font-size:1.0625rem;font-weight:800;letter-spacing:-.025em;height:56px;display:flex;align-items:center}.ds-top nav{display:flex}.ds-top nav a{display:flex;align-items:center;height:56px;padding:0 12px;font-size:.9375rem;font-weight:500;color:var(--shell-ink,#c9dccf);text-decoration:none;transition:color .15s}.ds-top nav a:hover{color:#fff}.ds-top nav a.is-on{color:#fff;box-shadow:inset 0 -3px 0 #7cc495}.ds-top a:focus-visible{outline:2px solid #8fd3a8;outline-offset:2px}.ds-news{margin:0;background:var(--shell-deep,#0d2f1f);color:var(--shell-ink,#c9dccf);padding:6px 20px;text-align:center;font-size:.8125rem}.ds-news a{color:#fff;font-weight:500}.ds-news a:hover{color:#8fd3a8}"
+    },
+    {
+      "name": "Bar row with range whisker",
+      "kind": "custom",
+      "refersTo": "bar-fill",
+      "description": "One model in the comparison chart: label, estimate bar, ink range whisker, value.",
+      "html": "<ul class=\"ds-bars\"><li><button class=\"ds-bar-row is-sel\"><span>Mistral Large</span><span class=\"ds-track\"><span class=\"ds-fill\" style=\"width:62%\"></span><span class=\"ds-wh\" style=\"left:40%;width:45%\"></span><span class=\"ds-tick\" style=\"left:40%\"></span><span class=\"ds-tick\" style=\"left:85%\"></span></span><span class=\"ds-val\">4.21</span></button></li><li><button class=\"ds-bar-row\"><span>GPT-4o</span><span class=\"ds-track\"><span class=\"ds-fill\" style=\"width:38%\"></span><span class=\"ds-wh\" style=\"left:24%;width:30%\"></span><span class=\"ds-tick\" style=\"left:24%\"></span><span class=\"ds-tick\" style=\"left:54%\"></span></span><span class=\"ds-val\">2.57</span></button></li></ul>",
+      "css": ".ds-bars{list-style:none;margin:0;padding:8px;display:grid;gap:2px;font-family:Archivo,system-ui,sans-serif;max-width:520px}.ds-bar-row{display:grid;grid-template-columns:11rem 1fr 4rem;align-items:center;gap:12px;width:100%;padding:6px 8px;border:0;border-radius:10px;background:none;color:var(--ink,#14251b);font:inherit;font-size:.875rem;text-align:left;cursor:pointer;transition:background-color .15s}.ds-bar-row:hover{background:var(--soft,#eef2ee)}.ds-bar-row.is-sel{font-weight:700}.ds-bar-row:focus-visible{outline:2px solid var(--brand,#17804a);outline-offset:2px}.ds-track{position:relative;height:16px}.ds-fill{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--bar,#a3bdad)}.is-sel .ds-fill{background:var(--brand,#17804a)}.ds-wh{position:absolute;top:50%;height:1px;transform:translateY(-50%);background:var(--ink,#14251b)}.ds-tick{position:absolute;top:50%;width:1px;height:8px;transform:translateY(-50%);background:var(--ink,#14251b)}.ds-val{text-align:right;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Impact row",
+      "kind": "custom",
+      "refersTo": "series-key",
+      "description": "Category key, impact name, figure with unit and range, everyday equivalent.",
+      "html": "<div class=\"ds-impact\"><div class=\"ds-impact-name\"><span class=\"ds-key\"></span><div><b>Electricity</b><span>Used by the servers</span></div></div><div class=\"ds-impact-fig\"><div><span class=\"ds-num\">4.21</span> <span class=\"ds-unit\">Wh</span></div><div class=\"ds-range\">2.10–6.30 Wh</div></div><p class=\"ds-eq\">Like driving an electric car for 25 m</p></div>",
+      "css": ".ds-impact{display:grid;grid-template-columns:9.5rem 9.5rem 1fr;gap:8px 16px;padding:14px 20px;border-bottom:1px solid var(--line,#d8e0da);font-family:Archivo,system-ui,sans-serif;color:var(--ink,#14251b);max-width:640px}.ds-impact-name{display:flex;gap:10px;align-items:flex-start}.ds-key{width:10px;height:10px;margin-top:6px;border-radius:2px;background:var(--c-elec,#b7791f);flex-shrink:0}.ds-impact-name b{display:block;font-size:.875rem}.ds-impact-name span{display:block;font-size:.75rem;color:var(--text-muted,#56665b)}.ds-impact-fig{font-variant-numeric:tabular-nums}.ds-num{font-size:1.625rem;font-weight:700;line-height:1;letter-spacing:-.01em}.ds-unit{font-size:.8125rem;font-weight:500;color:var(--text-muted,#56665b)}.ds-range{margin-top:4px;font-size:.75rem;color:var(--text-muted,#56665b)}.ds-eq{margin:0;font-size:.875rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sourced Figure",
+    "overview": "Every number on screen is a figure in the tradition of Our World in Data and IPCC reports: it sits in a white panel with a plain header, a caption that names what is measured and in which unit, a range drawn as an error whisker, and a source line underneath. The system's job is to make an estimate legible and honest about its uncertainty, not to dramatise it. Calm, documentary, slightly academic; the green is a frame and a selection marker, never a mood wash.\n\nDensity is moderate and operational. The calculator reads as a tool: a forest-green top bar, a one-row request bar, then two equal panels side by side. Reading pages (Methodology, About, Support) share the same ground and ink but switch to a single 70ch reading column with an \"On this page\" index. Depth comes from hairline rules and white-on-pale tonal layering, not shadow.\n\nThe system refuses the KPI-tile ESG dashboard: no oversized hero numbers floating in coloured tiles, no gauge or radar, no green gradients, no alarm reds for impacts.",
+    "keyCharacteristics": [
+      "Forest-green shell framing a cool pale ground with white panels.",
+      "Hairline rules (1px, line colour) for every division; no drop shadows on surfaces.",
+      "One categorical colour per impact, shown only as a small square key or a series fill.",
+      "Brand green marks the current selection and nothing else.",
+      "Archivo throughout, tabular figures on every number.",
+      "Chart / Table / Sources view triple on data panels; a source footer on every figure."
+    ],
+    "rules": [
+      {
+        "name": "The Selection-Only Green Rule",
+        "body": "Brand green (#17804a) means \"selected\" or \"focused\". If a green element is not the user's current pick or the focused control, it should be shell green or ink instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Keys-Not-Tiles Rule",
+        "body": "Impact category colours mark a series; they never fill a card, a background, or a headline number.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can be compared (values, ranges, table cells, percentages) is set with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Label Rule",
+        "body": "Labels, legends and panel titles are sentence case at normal tracking. The only uppercase tracked text in the build is the small \"Coming soon\" status tag.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Divide with a 1px line-colour border, never a shadow. Panels, header rows, footers, table rows and impact rows all use the same hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every figure in a Panel with a caption that states the unit and a source footer.",
+      "**Do** draw ranges as 1px ink whiskers over the estimate bar, never as shaded bands or tinted cards.",
+      "**Do** reserve brand green (#17804a) for the selected item and the focus ring.",
+      "**Do** use the four category colours only as 10px square keys or series fills.",
+      "**Do** set every comparable number in tabular figures.",
+      "**Do** divide with 1px hairlines and separate panels by tone, not shadow.",
+      "**Do** offer Chart / Table / Sources on data panels so every chart has a readable table."
+    ],
+    "donts": [
+      "**Don't** build KPI tiles: no large coloured cards each holding one impact number.",
+      "**Don't** add drop shadows to panels, controls or rows.",
+      "**Don't** use brand green as a background wash, gradient, or heading colour.",
+      "**Don't** show an impact figure without its unit and its range, or \"No published range\" when there is none.",
+      "**Don't** use alarm red for impacts; red is for errors only.",
+      "**Don't** add uppercase tracked labels or eyebrows above titles; labels are sentence case."
+    ]
+  }
+}

@@ -31,7 +31,7 @@ const LINKS = [
 export function Footer() {
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-10 text-sm text-muted-foreground sm:px-10 md:grid-cols-[1.2fr_1fr_auto]">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-10 text-sm text-muted-foreground sm:px-6 md:grid-cols-[1.2fr_1fr_auto]">
         <div>
           <b className="mb-1.5 block text-ink">
             Making the environmental footprint of generative AI visible.

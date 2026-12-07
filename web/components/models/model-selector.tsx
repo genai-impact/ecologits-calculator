@@ -5,7 +5,9 @@ import { useMemo } from "react";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -42,67 +44,57 @@ export function defaultSelection(rows: ModelRow[]): {
   return { provider, model };
 }
 
-type ModelSelectorProps = {
+type ModelSelectProps = {
+  id: string;
   rows: ModelRow[];
   provider: string;
   model: string;
   onChange: (selection: { provider: string; model: string }) => void;
+  className?: string;
 };
 
-export function ModelSelector({
+/** One select listing every model, grouped by provider. */
+export function ModelSelect({
+  id,
   rows,
   provider,
   model,
   onChange,
-}: ModelSelectorProps) {
+  className,
+}: ModelSelectProps) {
   const providers = useMemo(() => providerOptions(rows), [rows]);
-  const models = useMemo(() => modelOptions(rows, provider), [rows, provider]);
+  const value = provider && model ? `${provider}::${model}` : undefined;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <div className="grid gap-2">
-        <label htmlFor="provider" className="text-sm font-medium text-forest">
-          Provider
-        </label>
-        <Select
-          value={provider}
-          onValueChange={(value) =>
-            onChange({ provider: value, model: modelOptions(rows, value)[0] ?? "" })
-          }
-        >
-          <SelectTrigger id="provider" className="w-full">
-            <SelectValue placeholder="Select a provider" />
-          </SelectTrigger>
-          <SelectContent>
-            {providers.map((name) => (
-              <SelectItem key={name} value={name}>
-                {name}
+    <Select
+      value={value}
+      onValueChange={(next) => {
+        const [nextProvider, nextModel] = next.split("::");
+        onChange({ provider: nextProvider, model: nextModel });
+      }}
+    >
+      <SelectTrigger id={id} className={className}>
+        <SelectValue placeholder="Select a model">
+          {value ? (
+            <span className="truncate">
+              <span className="text-muted-foreground">{provider} · </span>
+              {model}
+            </span>
+          ) : undefined}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        {providers.map((name) => (
+          <SelectGroup key={name}>
+            <SelectLabel>{name}</SelectLabel>
+            {modelOptions(rows, name).map((modelName) => (
+              <SelectItem key={modelName} value={`${name}::${modelName}`}>
+                {modelName}
               </SelectItem>
             ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="grid gap-2">
-        <label htmlFor="model" className="text-sm font-medium text-forest">
-          Model
-        </label>
-        <Select
-          value={model}
-          onValueChange={(value) => onChange({ provider, model: value })}
-        >
-          <SelectTrigger id="model" className="w-full">
-            <SelectValue placeholder="Select a model" />
-          </SelectTrigger>
-          <SelectContent>
-            {models.map((name) => (
-              <SelectItem key={name} value={name}>
-                {name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-    </div>
+          </SelectGroup>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }

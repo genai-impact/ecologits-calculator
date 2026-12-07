@@ -5,7 +5,6 @@ import {
   harmonize,
   impactValues,
   mappingRows,
-  radarData,
   roundHalfEven,
   type ImpactValues,
 } from "@/lib/comparison/duel";
@@ -176,25 +175,6 @@ describe("duelSummary", () => {
       expect(summary.html).toContain("&lt;script&gt;");
       expect(summary.html).not.toContain("<script>");
     }
-  });
-});
-
-describe("radarData", () => {
-  it("normalizes every axis to the peak of the two models", () => {
-    const data = radarData(
-      formatted(),
-      formatted({
-        energy: { value: 2, unit: "kWh" },
-        gwp: { value: 0.5, unit: "kgCO2eq" },
-      }),
-    );
-    const electricity = data.find((row) => row.category === "Electricity");
-    const carbon = data.find((row) => row.category === "Carbon Footprint");
-
-    expect(electricity).toMatchObject({ a: 0.5, b: 1 });
-    expect(carbon).toMatchObject({ a: 1, b: 0.5 });
-    expect(electricity?.aLabel).toBe("1 kWh");
-    expect(carbon?.bLabel).toBe("0.5 kgCO2eq");
   });
 });
 

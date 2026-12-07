@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { Footer } from "@/components/layout/footer";
@@ -8,9 +8,10 @@ import { QueryProvider } from "@/components/query-provider";
 
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-schibsted",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${schibsted.variable} h-full`}
+      className={`${archivo.variable} h-full`}
     >
       <head>
         <script
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-full flex-col">
         <QueryProvider>
           <Header />
-          <main className="mx-auto w-full max-w-[1240px] flex-1 px-5 py-12 sm:px-10 sm:py-14">
+          <main className="mx-auto w-full max-w-[1280px] flex-1 px-5 py-6 sm:px-6 sm:py-8">
             {children}
           </main>
           <Footer />

@@ -1,34 +1,59 @@
 "use client";
 
+import Link from "next/link";
+import { TriangleAlert } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { RadioPills } from "@/components/ui/radio-pills";
-import { EquivalentGrid } from "@/components/equivalents/equivalent-grid";
-import { ImpactGrid } from "@/components/impacts/impact-grid";
 import {
-  ModelSelector,
+  ApiSource,
+  StatusLine,
+  compositionOf,
+} from "@/components/calculator/shared";
+import { ImpactLedger } from "@/components/calculator/impact-ledger";
+import { ZoneSelect } from "@/components/calculator/zone-select";
+import {
+  ModelSelect,
   defaultSelection,
 } from "@/components/models/model-selector";
+import { Button } from "@/components/ui/button";
+import { CONTROL_CLASS, Field, Panel } from "@/components/ui/panel";
+import { Segmented } from "@/components/ui/segmented";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useCatalog, useElectricityMix, useEstimation } from "@/lib/api/queries";
 import {
   DAILY_TOKEN_OPTIONS,
   type OutputMethod,
+  TOKENS_PER_PAGE,
   companyOutputTokens,
 } from "@/lib/config/company";
 import { TIME_HORIZONS, type TimeHorizon } from "@/lib/config/constants";
-import { COUNTRY_CODES } from "@/lib/config/countries";
 import { buildEquivalentCards } from "@/lib/impacts/equivalent-cards";
 import { formatImpacts } from "@/lib/impacts/format";
 import { toImpactInput } from "@/lib/impacts/from-estimation";
 import { getRawModelNames } from "@/lib/models/catalog";
 import { combineModelWarnings } from "@/lib/models/warnings";
 
-const KINDS = ["energy", "gwp", "wcf", "adpe"] as const;
+const METHODS = [
+  { value: "pages", label: "Pages" },
+  { value: "tokens", label: "Tokens" },
+] as const satisfies ReadonlyArray<{ value: OutputMethod; label: string }>;
 
-const METHOD_LABELS: Record<OutputMethod, string> = {
-  pages: "Daily pages",
-  tokens: "Daily tokens",
+const HORIZONS = (Object.keys(TIME_HORIZONS) as TimeHorizon[]).map((key) => ({
+  value: key,
+  label: key,
+}));
+
+const HORIZON_PHRASE: Record<TimeHorizon, string> = {
+  Daily: "per working day",
+  Weekly: "per week (5 working days)",
+  Monthly: "per month (22 working days)",
+  Yearly: "per year (260 working days)",
 };
 
 export function CompanyForm() {
@@ -50,12 +75,8 @@ export function CompanyForm() {
     current.provider,
     current.model,
   );
-  const outputTokens = companyOutputTokens(
-    employees,
-    method,
-    method === "pages" ? pages : tokens,
-    horizon,
-  );
+  const perPerson = method === "pages" ? pages : tokens;
+  const outputTokens = companyOutputTokens(employees, method, perPerson, horizon);
 
   const payload = rawNames
     ? {
@@ -74,212 +95,188 @@ export function CompanyForm() {
     impacts && errors.length === 0
       ? formatImpacts(toImpactInput(impacts))
       : null;
-  const warningText = combineModelWarnings(impacts?.warnings);
-  const mixWarnings = mix.data?.electricity_mix.warnings ?? [];
+  const warnings = [
+    combineModelWarnings(impacts?.warnings),
+    ...(mix.data?.electricity_mix.warnings ?? []),
+  ].filter((warning): warning is string => Boolean(warning));
+
+  let status: React.ReactNode = null;
+  if (catalog.isLoading) {
+    status = <StatusLine>Loading the model catalog…</StatusLine>;
+  } else if (catalog.error || estimation.error) {
+    status = <StatusLine error>The EcoLogits API is unavailable. Try again in a few minutes.</StatusLine>;
+  } else if (errors.length > 0) {
+    status = <StatusLine error>The API could not estimate this usage: {errors.join("; ")}</StatusLine>;
+  } else if (!formatted) {
+    status = <StatusLine>Estimating impacts…</StatusLine>;
+  }
 
   return (
-    <div className="grid gap-6">
-      <div>
-        <h1 className="text-2xl font-bold text-forest sm:text-3xl">
-          Company calculator
-        </h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          Estimate the footprint of your whole company, over a day, a week, a
-          month or a year.
-        </p>
-      </div>
-
-      <section className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-        <div className="grid gap-6">
-          {catalog.rows.length > 0 && (
-            <ModelSelector
+    <>
+      <div className="mt-4 rounded-xl border border-line bg-surface px-4 py-3.5 sm:px-5">
+        <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_auto_1fr]">
+          <Field htmlFor="company-model" label="Model">
+            <ModelSelect
+              id="company-model"
               rows={catalog.rows}
               provider={current.provider}
               model={current.model}
               onChange={setSelection}
+              className={CONTROL_CLASS}
             />
-          )}
-
-          <div className="grid gap-6 sm:grid-cols-3">
-            <label className="grid gap-2">
-              <span className="text-sm font-medium text-forest">
-                Number of employees using AI tools
-              </span>
-              <input
-                type="number"
-                min={1}
-                max={10000}
-                step={1}
-                value={employees}
-                onChange={(event) => {
-                  const next = Number(event.target.value);
-                  if (Number.isFinite(next)) {
-                    setEmployees(Math.min(10000, Math.max(1, next)));
-                  }
-                }}
-                className="h-10 rounded-md border border-input bg-surface px-3 text-sm text-ink"
-              />
-              <span className="text-xs leading-snug text-muted-foreground">
-                Employees using AI tools on a regular basis. If you are unsure,
-                start with an estimate and adjust later.
-              </span>
-            </label>
-
-            <RadioPills
-              name="output-method"
-              legend="Measure usage by"
-              options={[
-                { value: "pages", label: METHOD_LABELS.pages },
-                { value: "tokens", label: METHOD_LABELS.tokens },
-              ]}
-              value={method}
-              onChange={setMethod}
+          </Field>
+          <Field htmlFor="employees" label="Employees using AI">
+            <input
+              id="employees"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={10000}
+              step={1}
+              value={employees}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                if (Number.isFinite(next)) {
+                  setEmployees(Math.min(10000, Math.max(1, Math.round(next))));
+                }
+              }}
+              className={`${CONTROL_CLASS} tabular`}
             />
-
-            <RadioPills
-              name="time-horizon"
-              legend="Time horizon"
-              options={(Object.keys(TIME_HORIZONS) as TimeHorizon[]).map(
-                (key) => ({ value: key, label: key }),
-              )}
-              value={horizon}
-              onChange={setHorizon}
+          </Field>
+          <Segmented
+            name="output-method"
+            legend="Measure usage in"
+            options={METHODS}
+            value={method}
+            onChange={setMethod}
+          />
+          <Field htmlFor="company-mix" label="Data center electricity">
+            <ZoneSelect
+              id="company-mix"
+              value={zone}
+              onChange={setZone}
+              className={CONTROL_CLASS}
             />
-          </div>
-          <p className="text-xs leading-snug text-muted-foreground">
-            A page is about 500 words (roughly 1,000 tokens).
-          </p>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            {method === "pages" ? (
-              <label className="grid gap-2">
-                <span className="flex items-center justify-between text-sm font-medium text-forest">
-                  Daily pages (per person)
-                  <span className="text-muted-foreground">{pages}</span>
-                </span>
-                <input
-                  type="range"
-                  min={1}
-                  max={100}
-                  step={1}
-                  value={pages}
-                  onChange={(event) => setPages(Number(event.target.value))}
-                  className="accent-brand"
-                />
-              </label>
-            ) : (
-              <label className="grid gap-2">
-                <span className="text-sm font-medium text-forest">
-                  Daily tokens (per person)
-                </span>
-                <select
-                  value={tokens}
-                  onChange={(event) => setTokens(Number(event.target.value))}
-                  className="h-10 rounded-md border border-input bg-surface px-3 text-sm text-ink"
-                >
-                  {DAILY_TOKEN_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option.toLocaleString("en-US")}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-
-            <label className="grid gap-2">
-              <span className="text-sm font-medium text-forest">
-                Provider location
-              </span>
-              <select
-                value={zone}
-                onChange={(event) => setZone(event.target.value)}
-                className="h-10 rounded-md border border-border bg-surface px-3 text-sm text-ink"
-              >
-                {COUNTRY_CODES.map((country) => (
-                  <option key={country.code} value={country.code}>
-                    {country.name}
-                  </option>
-                ))}
-              </select>
-              <span className="text-xs leading-snug text-muted-foreground">
-                If you do not know, the world average is a good first
-                approximation.
-              </span>
-            </label>
-          </div>
-
-          {(warningText || mixWarnings.length > 0) && (
-            <ul className="grid gap-1 text-xs text-muted-foreground">
-              {warningText && <li>⚠️ {warningText}</li>}
-              {mixWarnings.map((warning) => (
-                <li key={warning}>⚠️ {warning}</li>
-              ))}
-            </ul>
-          )}
-
-          <div aria-live="polite">
-            {estimation.isLoading && payload && (
-              <p className="text-sm text-muted-foreground">
-                Estimating impacts…
-              </p>
-            )}
-
-            {(estimation.error || catalog.error) && (
-              <p role="alert" className="text-sm text-destructive">
-                The EcoLogits API is unavailable. Try again later.
-              </p>
-            )}
-
-            {errors.length > 0 && (
-              <p role="alert" className="text-sm text-destructive">
-                Unable to calculate impacts: {errors.join("; ")}
-              </p>
-            )}
-
-            {formatted && (
-              <div className="grid gap-6">
-                <div className="text-center">
-                  <h2 className="text-sm font-medium text-ink">
-                    Estimated environmental impacts of using
-                  </h2>
-                  <p className="text-lg font-semibold text-forest">
-                    {current.model} ({current.provider})
-                  </p>
-                  <p className="text-xs italic text-muted-foreground">
-                    on a {horizon.toLowerCase()} basis in my company
-                  </p>
-                </div>
-
-                <ImpactGrid impacts={formatted} kinds={[...KINDS]} />
-
-                <div className="grid gap-3">
-                  <div>
-                    <h2 className="text-lg font-semibold text-forest">
-                      Equivalents for the environment
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                      Unit equivalents only for the selected usage
-                    </p>
-                  </div>
-                  <EquivalentGrid
-                    cards={buildEquivalentCards(formatted, "company")}
-                  />
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="flex justify-center">
-            <Button
-              type="button"
-              disabled
-              title="Coming soon — export your results as a formatted PDF."
+          </Field>
+          {method === "pages" ? (
+            <Field
+              htmlFor="pages"
+              className="sm:col-span-2"
+              label={<span className="tabular">Pages per person per day · {pages}</span>}
             >
-              Generate PDF report
+              <input
+                id="pages"
+                type="range"
+                min={1}
+                max={100}
+                step={1}
+                value={pages}
+                onChange={(event) => setPages(Number(event.target.value))}
+                className="mt-3 w-full"
+              />
+            </Field>
+          ) : (
+            <Field htmlFor="daily-tokens" className="sm:col-span-2" label="Tokens per person per day">
+              <Select
+                value={String(tokens)}
+                onValueChange={(value) => setTokens(Number(value))}
+              >
+                <SelectTrigger id="daily-tokens" className={CONTROL_CLASS}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {DAILY_TOKEN_OPTIONS.map((option) => (
+                    <SelectItem key={option} value={String(option)}>
+                      {option.toLocaleString("en-US")}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+          )}
+          <Segmented
+            name="time-horizon"
+            legend="Time horizon"
+            variant="tabs"
+            className="sm:col-span-2"
+            options={HORIZONS}
+            value={horizon}
+            onChange={setHorizon}
+          />
+        </div>
+        {warnings.length > 0 && (
+          <ul className="mt-3 grid gap-1 border-t border-line pt-2.5 text-xs leading-snug text-muted-foreground">
+            {warnings.map((warning) => (
+              <li key={warning} className="flex items-start gap-1.5">
+                <TriangleAlert aria-hidden="true" className="mt-px size-3.5 shrink-0 text-elec" />
+                {warning}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <Panel
+          labelledBy="company-impacts-title"
+          title={`Estimated impacts ${HORIZON_PHRASE[horizon]}`}
+          footer={<ApiSource />}
+        >
+          <p className="px-4 pt-3 text-xs text-muted-foreground sm:px-5">
+            {employees.toLocaleString("en-US")} people using {current.model || "the selected model"}.
+          </p>
+          <div aria-live="polite">
+            {status}
+            {!status && formatted && (
+              <ImpactLedger
+                impacts={formatted}
+                equivalents={buildEquivalentCards(formatted, "company")}
+                composition={compositionOf(impacts)}
+              />
+            )}
+          </div>
+        </Panel>
+
+        <Panel
+          labelledBy="company-basis-title"
+          title="How the usage is counted"
+          footer={
+            <>
+              Counted in this calculator from your inputs; impacts come from the
+              EcoLogits API.{" "}
+              <Link href="/methodology" className="font-medium text-ink underline">
+                Methodology
+              </Link>
+            </>
+          }
+        >
+          <dl className="tabular px-4 py-2 text-sm sm:px-5">
+            {[
+              ["Employees", employees],
+              [method === "pages" ? "Pages per person per day" : "Tokens per person per day", perPerson],
+              ["Working days", TIME_HORIZONS[horizon]],
+            ].map(([term, amount]) => (
+              <div key={term} className="flex justify-between gap-4 border-b border-line py-2">
+                <dt className="text-muted-foreground">{term}</dt>
+                <dd className="font-semibold">{amount.toLocaleString("en-US")}</dd>
+              </div>
+            ))}
+            <div className="flex justify-between gap-4 py-2">
+              <dt className="font-semibold text-ink">Output tokens estimated</dt>
+              <dd className="font-bold">{outputTokens.toLocaleString("en-US")}</dd>
+            </div>
+          </dl>
+          <p className="px-4 text-xs leading-relaxed text-muted-foreground sm:px-5">
+            A page is about 500 words, counted as {TOKENS_PER_PAGE.toLocaleString("en-US")} tokens.
+            If you are unsure of the headcount, start with an estimate and adjust later.
+          </p>
+          <div className="px-4 pb-4 pt-4 sm:px-5">
+            <Button type="button" variant="outline" disabled title="Export as a PDF report is coming soon.">
+              PDF report · coming soon
             </Button>
           </div>
-        </div>
-      </section>
-    </div>
+        </Panel>
+      </div>
+    </>
   );
 }
