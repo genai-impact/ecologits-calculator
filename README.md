@@ -11,7 +11,6 @@ come from the public [EcoLogits API](https://api.ecologits.ai).
 ## Features
 
 - Basic and company impact estimates
-- Expert company scenarios with grouped totals and Excel export
 - Model comparison
 - About, methodology, and support pages
 

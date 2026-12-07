@@ -119,6 +119,10 @@ export function CompanyForm() {
                 }}
                 className="h-10 rounded-md border border-input bg-surface px-3 text-sm text-ink"
               />
+              <span className="text-xs leading-snug text-muted-foreground">
+                Employees using AI tools on a regular basis. If you are unsure,
+                start with an estimate and adjust later.
+              </span>
             </label>
 
             <RadioPills
@@ -142,6 +146,9 @@ export function CompanyForm() {
               onChange={setHorizon}
             />
           </div>
+          <p className="text-xs leading-snug text-muted-foreground">
+            A page is about 500 words (roughly 1,000 tokens).
+          </p>
 
           <div className="grid gap-6 sm:grid-cols-2">
             {method === "pages" ? (
@@ -194,6 +201,10 @@ export function CompanyForm() {
                   </option>
                 ))}
               </select>
+              <span className="text-xs leading-snug text-muted-foreground">
+                If you do not know, the world average is a good first
+                approximation.
+              </span>
             </label>
           </div>
 

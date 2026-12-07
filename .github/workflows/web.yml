@@ -57,7 +57,6 @@ jobs:
       run: |
         test -f out/index.html
         test -f out/model-comparison/index.html
-        test -f out/expert-company/index.html
         test -f out/about/index.html
         test -f out/methodology/index.html
         test -f out/support/index.html

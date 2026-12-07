@@ -126,6 +126,17 @@ a {
   border-radius: 6px;
 }
 
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--brand);
+}
+
 input[type="range"] {
   accent-color: var(--brand);
 }

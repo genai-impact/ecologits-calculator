@@ -20,11 +20,11 @@ An open-source calculator developed by CodeCarbon that uses the public EcoLogits
 
 ## Operating Context
 
-Users select models and scenarios, review impact estimates and comparisons, and can explore the methodology and project information. Company workflows include grouped expert-company scenarios and Excel export.
+Users select models and scenarios, review impact estimates and comparisons, and can explore the methodology and project information.
 
 ## Capabilities and Constraints
 
-- The web app supports basic and company impact estimates, expert-company scenarios with grouped totals and Excel export, model comparison, and About, Methodology, and Support pages.
+- The web app supports basic and company impact estimates, model comparison, and About, Methodology, and Support pages.
 - Estimates are for generative-AI inference and are based on public data and assumptions; they are not direct measurements of individual requests.
 - Impact computations come from the public EcoLogits API. Client code must not reimplement or duplicate the upstream impact methodology.
 - Video scenarios, expert overrides, and token estimation are not available in the current web app.

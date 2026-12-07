@@ -70,11 +70,11 @@ const CARD_INDEX: Partial<Record<ImpactKind, number>> = {
 
 function rangeText(impact: FormattedImpact): string {
   if (impact.min === undefined || impact.max === undefined) {
-    return "No uncertainty range published";
+    return "No published range";
   }
-  return `Likely between ${formatNumber(impact.min)} and ${formatNumber(
-    impact.max,
-  )} ${impact.unit}`;
+  return `Range ${formatNumber(impact.min)}–${formatNumber(impact.max)} ${
+    impact.unit
+  }`;
 }
 
 function equivalenceText(
@@ -131,14 +131,14 @@ export function ImpactLedger({
   scale,
 }: ImpactLedgerProps) {
   return (
-    <div className="mt-7 border-t border-ink">
+    <div className="mt-6 border-t border-ink">
       {METRICS.map((metric) => {
         const impact = impacts[metric.kind];
         const band = barGeometry(impact);
         return (
           <div
             key={metric.kind}
-            className="grid items-center gap-3 border-b border-line py-6 md:grid-cols-[190px_210px_minmax(0,1fr)] md:gap-7"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-line py-5 @3xl:grid-cols-[190px_200px_minmax(0,1fr)] @3xl:gap-6"
           >
             <div className="flex items-start gap-3">
               <svg
@@ -148,40 +148,42 @@ export function ImpactLedger({
                 strokeWidth="1.8"
                 strokeLinejoin="round"
                 aria-hidden="true"
-                className="mt-0.5 size-[22px] shrink-0"
+                className="mt-0.5 size-5 shrink-0"
                 style={{ color: metric.color }}
               >
                 {ICONS[metric.kind]}
               </svg>
               <div>
-                <b className="block font-semibold text-ink">{metric.name}</b>
-                <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted-foreground">
+                <b className="block text-[0.9375rem] font-semibold text-ink">
+                  {metric.name}
+                </b>
+                <span className="mt-0.5 block text-[0.75rem] leading-snug text-muted-foreground">
                   {metric.description}
                 </span>
               </div>
             </div>
 
-            <div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-[2.125rem] font-bold leading-none tracking-tight tabular-nums text-ink">
+            <div className="text-right @3xl:text-left">
+              <div className="flex items-baseline justify-end gap-1 @3xl:justify-start">
+                <span className="text-[2rem] font-semibold leading-none tracking-[-0.02em] text-ink">
                   {formatNumber(impact.value)}
                 </span>
-                <small className="text-base font-medium text-muted-foreground">
+                <small className="text-[0.9375rem] font-medium text-muted-foreground">
                   {impact.unit}
                 </small>
               </div>
-              <div className="mt-2 text-[0.8125rem] tabular-nums text-muted-foreground">
+              <div className="mt-1.5 text-[0.75rem] text-muted-foreground">
                 {rangeText(impact)}
               </div>
             </div>
 
-            <div>
-              <p className="text-base font-medium text-ink">
+            <div className="col-span-2 @3xl:col-span-1">
+              <p className="text-[0.9375rem] font-medium text-ink">
                 {equivalenceText(metric.kind, impact, equivalents, scale)}
               </p>
               <div
                 aria-hidden="true"
-                className="relative mt-3.5 h-1.5 rounded-full bg-soft"
+                className="relative mt-3 h-1.5 rounded-full bg-soft"
               >
                 <div
                   className="absolute inset-y-0 rounded-full"

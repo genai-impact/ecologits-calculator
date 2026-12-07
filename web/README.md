@@ -22,7 +22,7 @@ in CI and uploaded as an artifact.
 
 1. Create a Clever Cloud application of type **Static** and deploy the contents
    of `out/`.
-2. Verify calculator, company, expert-company, comparison, and content routes
+2. Verify calculator, company, comparison, and content routes
    on the static app's temporary domain.
 3. Switch the production domain only after the static deployment is verified.
 

@@ -20,7 +20,7 @@ export function RadioPills<T extends string>({
   return (
     <fieldset className={className ?? "grid gap-2"}>
       <legend className="mb-2 text-sm font-medium text-forest">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-start gap-2">
         {options.map((option) => (
           <label
             key={option.value}

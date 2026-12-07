@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { CompositionSplit } from "@/components/calculator/composition-split";
+import { GetStarted } from "@/components/calculator/get-started";
 import { ImpactLedger } from "@/components/calculator/impact-ledger";
 import {
   type ComparisonRow,
@@ -194,18 +195,7 @@ function BasicCalculator() {
 
   return (
     <div>
-      <section>
-        <h1 className="max-w-[18ch] text-[clamp(2rem,4.2vw,3.25rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-ink">
-          What does one AI request cost the planet?
-        </h1>
-        <p className="mt-4 max-w-[56ch] text-[1.0625rem] text-muted-foreground">
-          Pick a task and a model to estimate the electricity, carbon, water and
-          metals behind a single generative AI request, then see what happens at
-          scale.
-        </p>
-      </section>
-
-      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-14">
+      <div className="grid items-start gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
         <RequestPanel
           rows={catalog.rows}
           scenarioLabel={scenario.label}
@@ -223,8 +213,8 @@ function BasicCalculator() {
           onZoneChange={setZone}
         />
 
-        <section aria-label="Results">
-          <fieldset className="inline-flex flex-wrap gap-0.5 rounded-xl bg-soft p-1">
+        <section aria-label="Results" className="@container">
+          <fieldset className="flex flex-wrap gap-x-6">
             <legend className="sr-only">Scale</legend>
             {SCALES.map((item) => {
               const checked = item.value === scale;
@@ -232,9 +222,9 @@ function BasicCalculator() {
                 <label
                   key={item.value}
                   className={cn(
-                    "cursor-pointer rounded-[9px] px-3.5 py-2 text-[0.9rem] font-medium transition-colors",
+                    "relative cursor-pointer pb-2 pt-1 text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] has-[:focus-visible]:rounded-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand",
                     checked
-                      ? "bg-surface text-ink shadow-sm"
+                      ? "text-ink after:bg-brand"
                       : "text-muted-foreground hover:text-ink",
                   )}
                 >
@@ -254,11 +244,11 @@ function BasicCalculator() {
 
           <p
             aria-live="polite"
-            className="mb-2 mt-7 text-[clamp(1.6rem,3vw,2.375rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink"
+            className="mt-8 text-pretty text-[clamp(1.25rem,2.2vw,1.5rem)] font-bold leading-[1.25] tracking-[-0.015em] text-ink"
           >
             {activeScale.lead}
           </p>
-          <p className="text-[0.9375rem] text-muted-foreground">
+          <p className="mt-1 text-[0.9375rem] text-muted-foreground">
             {activeScale.sub}
           </p>
 
@@ -300,11 +290,16 @@ function BasicCalculator() {
             )}
 
             {displayImpacts && (
-              <ImpactLedger
-                impacts={displayImpacts}
-                equivalents={equivalents}
-                scale={scale}
-              />
+              <>
+                <h2 className="mt-8 text-[0.6875rem] font-semibold uppercase tracking-[0.09em] text-muted-foreground">
+                  Environmental impacts
+                </h2>
+                <ImpactLedger
+                  impacts={displayImpacts}
+                  equivalents={equivalents}
+                  scale={scale}
+                />
+              </>
             )}
           </div>
 
@@ -325,5 +320,24 @@ export function Calculator() {
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode") === "company" ? "company" : "basic";
 
-  return mode === "company" ? <CompanyForm /> : <BasicCalculator />;
+  return (
+    <div>
+      {mode === "basic" && (
+        <section>
+          <h1 className="max-w-[19ch] text-balance text-[clamp(1.875rem,3.6vw,2.75rem)] font-bold leading-[1.06] tracking-[-0.025em] text-ink">
+            What does one AI request cost the planet?
+          </h1>
+          <p className="mt-4 max-w-[54ch] text-[1.0625rem] leading-relaxed text-muted-foreground">
+            Pick a task and a model to estimate the electricity, carbon, water
+            and metals behind a single generative AI request, then see what
+            happens at scale.
+          </p>
+        </section>
+      )}
+
+      <GetStarted />
+
+      {mode === "company" ? <CompanyForm /> : <BasicCalculator />}
+    </div>
+  );
 }
